@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Fruit Slice — Game Sederhana</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Canvas tempat seluruh game digambar -->
+  <canvas id="game"></canvas>
+
+  <!-- Panel skor transparan (glassmorphism) di bagian atas -->
+  <div id="hud">
+    <div class="hud-item">
+      <span class="hud-label">SKOR</span>
+      <span id="score" class="hud-value">0</span>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">NYAWA</span>
+      <!-- 3 lingkaran nyawa; yang hilang diberi class .lost -->
+      <div id="lives" class="lives">
+        <span class="life"></span>
+        <span class="life"></span>
+        <span class="life"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay awal / Game Over -->
+  <div id="overlay" class="overlay">
+    <div class="card">
+      <h1 id="overlayTitle">Fruit Slice</h1>
+      <p id="overlayText">Iris buah dengan menggeser mouse. Jangan sampai 3 buah lolos!</p>
+      <button id="restartBtn" class="btn">Mulai</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

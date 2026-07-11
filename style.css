@@ -1,0 +1,161 @@
+/* ============================================================
+   Fruit Slice — Game Fruit Ninja Sederhana
+   Desain simpel tapi modern: gradasi + panel skor transparan
+   ============================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  color: #fff;
+  user-select: none;
+  touch-action: none;
+  /* Background gradasi hijau-teal diagonal */
+  background: linear-gradient(160deg, #0f766e 0%, #065f46 45%, #0b3b34 100%);
+}
+
+/* Canvas mengisi seluruh layar */
+#game {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+/* ---------- Panel skor transparan (HUD) ---------- */
+#hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  margin: 12px;
+  border-radius: 18px;
+  /* Efek kaca transparan */
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  pointer-events: none; /* biar tidak mengganggu iris di area HUD */
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hud-item:last-child { align-items: flex-end; }
+
+.hud-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.hud-value {
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* Nyawa berupa lingkaran; yang hilang jadi redup */
+.lives { display: flex; gap: 7px; }
+.life {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff8aa0, #ef4444);
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.7);
+  transition: transform 0.3s ease, opacity 0.3s ease, background 0.3s ease;
+}
+.life.lost {
+  opacity: 0.25;
+  background: #6b7280;
+  box-shadow: none;
+  transform: scale(0.7);
+}
+
+/* ---------- Overlay awal / Game Over ---------- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.35);
+  animation: fadeIn 0.3s ease;
+}
+.overlay.hidden { display: none; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.card {
+  width: min(420px, 92vw);
+  padding: 34px 28px;
+  text-align: center;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.card h1 {
+  font-size: clamp(34px, 9vw, 52px);
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.card p {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+/* Tombol Mulai / Restart */
+.btn {
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  color: #06342b;
+  padding: 14px 40px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  background: linear-gradient(90deg, #4ade80, #22d3ee);
+  box-shadow: 0 10px 28px rgba(34, 211, 238, 0.4);
+  transition: transform 0.12s ease, box-shadow 0.2s ease;
+}
+.btn:hover  { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(34, 211, 238, 0.55); }
+.btn:active { transform: translateY(0) scale(0.97); }
+
+/* Penyesuaian layar kecil */
+@media (max-width: 480px) {
+  .hud-value { font-size: 26px; }
+}
