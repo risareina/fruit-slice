@@ -254,6 +254,11 @@ function draw() {
 //  Loop utama game (requestAnimationFrame untuk animasi halus)
 // ============================================================
 function loop() {
+  // Self-heal: jika canvas sempat ter-set 0 (layout belum siap), ukur ulang.
+  if ((!width || !height) && (window.innerWidth || document.documentElement.clientWidth)) {
+    resizeCanvas();
+  }
+
   if (state === 'playing') {
     // Spawn buah secara berkala; interval sedikit mengecil seiring skor naik
     spawnTimer--;
